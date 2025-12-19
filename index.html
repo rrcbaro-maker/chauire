@@ -1,0 +1,222 @@
+<!DOCTYPE html>
+<html lang="ja" class="dark-mode">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Voidstop Chat</title>
+  <link rel="stylesheet" href="style.css" />
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.9.0/styles/atom-one-dark.min.css">
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.9.0/highlight.min.js"></script>
+</head>
+<body>
+  <div class="titlebar">
+    <div class="titlebar-buttons">
+      <button class="titlebar-btn minimize-btn" title="最小化">
+        <svg viewBox="0 0 24 24" fill="currentColor"><rect y="11" width="24" height="2"/></svg>
+      </button>
+      <button class="titlebar-btn maximize-btn" title="全画面">
+        <svg viewBox="0 0 24 24" fill="currentColor"><rect x="3" y="3" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2"/></svg>
+      </button>
+      <button class="titlebar-btn close-btn" title="閉じる">
+        <svg viewBox="0 0 24 24" fill="currentColor"><line x1="18" y1="6" x2="6" y2="18" stroke="currentColor" stroke-width="2" stroke-linecap="round"/><line x1="6" y1="6" x2="18" y2="18" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+      </button>
+    </div>
+  </div>
+
+  <div class="container">
+    <div class="chat-area">
+      <div class="model-selector-container">
+        <div class="model-display-wrapper">
+          <button class="model-display" id="modelDisplayBtn">
+            <span class="model-name" id="currentModelDisplay">Loading...</span>
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="6 9 12 15 18 9"></polyline></svg>
+          </button>
+          <div class="model-dropdown" id="modelDropdown">
+          </div>
+        </div>
+      </div>
+
+      <div class="chat-welcome">
+        <h1>Whenever you're ready.</h1>
+      </div>
+
+      <button class="scroll-to-bottom-btn" title="下にスクロール">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="6 9 12 15 18 9"></polyline></svg>
+      </button>
+
+      <div class="chat-input-section">
+        <div class="chat-input-container">
+          <button class="chat-add-btn">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>
+          </button>
+          <textarea class="chat-input" placeholder="Ask anything" rows="1"></textarea>
+          <button class="chat-send-btn">
+            <svg class="send-icon" viewBox="0 0 24 24" fill="currentColor"><polygon points="12,5 20,17 4,17"/></svg>
+            <svg class="generating-icon" viewBox="0 0 24 24" fill="currentColor"><rect x="7" y="6" width="3" height="12" rx="1"/><rect x="14" y="6" width="3" height="12" rx="1"/></svg>
+          </button>
+        </div>
+      </div>
+
+      <div class="chat-messages"></div>
+    </div>
+  </div>
+
+  <div class="sidebar">
+    <button class="new-chat-btn sidebar-new-chat">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 5v14M5 12h14"/></svg>
+      <span>New chat</span>
+    </button>
+    <button class="new-chat-btn sidebar-search-chats">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.35-4.35"/></svg>
+      <span>Search Chats</span>
+    </button>
+    <div class="sessions-list">
+      <div class="sessions-header">Sessions</div>
+      <div class="sessions-container"></div>
+    </div>
+    <button class="new-chat-btn sidebar-settings">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 15a3 3 0 1 0 0-6 3 3 0 0 0 0 6z"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1 0 2.83 2 2 0 0 1-2.83 0l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51v.5a2 2 0 0 1-4 0v-.5a1.65 1.65 0 0 0-1-1.51 1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83 0 2 2 0 0 1 0-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H2a2 2 0 0 1 0-4h.5a1.65 1.65 0 0 0 1.51-1 1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 0-2.83 2 2 0 0 1 2.83 0l.06.06a1.65 1.65 0 0 0 1.82.33h.5a1.65 1.65 0 0 0 1-1.51V2a2 2 0 0 1 4 0v.5a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 0 2 2 0 0 1 0 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82v.5a1.65 1.65 0 0 0 1.51 1H22a2 2 0 0 1 0 4h-.5a1.65 1.65 0 0 0-1.51 1z"/></svg>
+      <span>Settings</span>
+    </button>
+  </div>
+
+  <button class="sidebar-toggle-btn">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><line x1="7" y1="5" x2="7" y2="19"/><line x1="12" y1="5" x2="12" y2="19"/><line x1="17" y1="5" x2="17" y2="19"/></svg>
+  </button>
+
+  <div class="modal-overlay" id="searchModal">
+    <div class="modal-content">
+      <div class="modal-header">
+        <h2>Search Chats</h2>
+        <button class="modal-close-btn">
+          <svg viewBox="0 0 24 24" fill="currentColor"><line x1="18" y1="6" x2="6" y2="18" stroke="currentColor" stroke-width="2" stroke-linecap="round"/><line x1="6" y1="6" x2="18" y2="18" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+        </button>
+      </div>
+      <div class="modal-body">
+        <input type="text" class="modal-input" id="searchInput" placeholder="Chat title を入力..." autocomplete="off"/>
+        <div class="search-results" id="searchResults"></div>
+      </div>
+      <div class="modal-footer">
+        <button class="modal-cancel-btn">キャンセル</button>
+        <button class="modal-search-btn">検索</button>
+      </div>
+    </div>
+  </div>
+
+  <div class="modal-overlay" id="settingsModal">
+    <div class="modal-content settings-modal">
+      <div class="modal-header">
+        <h2>Settings</h2>
+        <button class="modal-close-btn" id="settingsCloseBtn">
+          <svg viewBox="0 0 24 24" fill="currentColor"><line x1="18" y1="6" x2="6" y2="18" stroke="currentColor" stroke-width="2" stroke-linecap="round"/><line x1="6" y1="6" x2="18" y2="18" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+        </button>
+      </div>
+      <div class="settings-content">
+        <div class="settings-sidebar">
+          <button class="settings-category-btn active" data-category="general">General</button>
+          <button class="settings-category-btn" data-category="personalization">Personalization</button>
+          <button class="settings-category-btn" data-category="data">Data</button>
+        </div>
+        <div class="settings-panel">
+          <div class="settings-category-content active" id="general">
+            <h3>General Settings</h3>
+            <div class="setting-item">
+              <label for="themeSelect">Theme</label>
+              <div class="custom-select-wrapper">
+                <select id="themeSelect" class="custom-select">
+                  <option value="light">Light</option>
+                  <option value="dark">Dark</option>
+                  <option value="system">System</option>
+                </select>
+                <svg class="custom-select-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="6 9 12 15 18 9"></polyline></svg>
+              </div>
+            </div>
+          </div>
+          <div class="settings-category-content" id="personalization">
+            <h3>Personalization</h3>
+            <div class="setting-item">
+              <label for="aiStyleSelect">AI Style</label>
+              <div class="custom-select-wrapper">
+                <select id="aiStyleSelect" class="custom-select">
+                  <option value="default">Default</option>
+                  <option value="professional">Professional</option>
+                  <option value="friendly">Friendly</option>
+                  <option value="casual">Casual</option>
+                  <option value="formal">Formal</option>
+                </select>
+                <svg class="custom-select-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="6 9 12 15 18 9"></polyline></svg>
+              </div>
+            </div>
+            <div class="setting-item">
+              <label for="customInstructions">Custom Instructions</label>
+              <textarea id="customInstructions" class="custom-textarea" placeholder="AIに対する指示を入力してください..."></textarea>
+            </div>
+            <div class="setting-actions">
+              <button class="save-personalization-btn">Save</button>
+            </div>
+          </div>
+          <div class="settings-category-content" id="data">
+            <h3>Data</h3>
+            <div class="setting-item data-item">
+              <div class="data-item-info">
+                <label>Sessions Delete All</label>
+                <p class="data-item-description">すべてのセッションを削除します</p>
+              </div>
+              <button class="delete-all-sessions-btn">Delete</button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="modal-overlay" id="editTitleModal">
+    <div class="modal-content">
+      <div class="modal-header">
+        <h2>タイトルを入力してください</h2>
+      </div>
+      <div class="modal-body">
+        <input type="text" class="modal-input" id="editTitleInput" placeholder="新しいタイトルを入力..." autocomplete="off"/>
+      </div>
+      <div class="modal-footer">
+        <button class="modal-cancel-btn" id="editTitleCancelBtn">キャンセル</button>
+        <button class="modal-ok-btn" id="editTitleOkBtn">OK</button>
+      </div>
+    </div>
+  </div>
+
+  <div class="modal-overlay" id="deleteConfirmModal">
+    <div class="modal-content">
+      <div class="modal-header">
+        <h2 style="color: #ff6b6b;">本当に削除しますか？</h2>
+      </div>
+      <div class="modal-body">
+        <p>このセッションは削除されます。この操作は取り消すことができません。</p>
+      </div>
+      <div class="modal-footer">
+        <button class="modal-cancel-btn" id="deleteConfirmCancelBtn">キャンセル</button>
+        <button class="modal-ok-btn modal-delete-btn" id="deleteConfirmOkBtn">OK</button>
+      </div>
+    </div>
+  </div>
+
+  <div class="modal-overlay" id="deleteAllSessionsModal">
+    <div class="modal-content">
+      <div class="modal-header">
+        <h2 style="color: #ff6b6b;">本当にすべてのセッションを削除しますか？</h2>
+      </div>
+      <div class="modal-body">
+        <p>この操作は取り消せません</p>
+      </div>
+      <div class="modal-footer">
+        <button class="modal-cancel-btn" id="deleteAllSessionsCancelBtn">キャンセル</button>
+        <button class="modal-ok-btn modal-delete-btn" id="deleteAllSessionsOkBtn">OK</button>
+      </div>
+    </div>
+  </div>
+
+  <div class="toast-container" id="toastContainer"></div>
+
+  <script src="app.js"></script>
+</body>
+</html>

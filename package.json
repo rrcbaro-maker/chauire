@@ -1,0 +1,48 @@
+{
+  "name": "voidstop-test",
+  "version": "1.0.0",
+  "description": "A simple Electron chat app",
+  "main": "main.js",
+  "author": "Author",
+  "scripts": {
+    "start": "electron .",
+    "build": "electron-builder --win --publish never"
+  },
+  "dependencies": {
+    "playwright": "^1.57.0",
+    "crawlee": "latest",
+    "electron-updater": "^6.0.0"
+  },
+  "devDependencies": {
+    "electron": "latest",
+    "electron-builder": "^26.0.12"
+  },
+  "build": {
+    "appId": "com.voidstop.app",
+    "productName": "Voidstop",
+    "files": [
+      "main.js",
+      "preload.js",
+      "app.js",
+      "tool_loader.js",
+      "tools_impl.js",
+      "index.html",
+      "style.css",
+      "node_modules/**/*"
+    ],
+    "directories": {
+      "output": "release"
+    },
+    "publish": {
+      "provider": "github",
+      "owner": "rrcbaro-maker",
+      "repo": "chauire"
+    },
+    "win": {
+      "target": [
+        "portable"
+      ],
+      "artifactName": "${productName}-${version}.${ext}"
+    }
+  }
+}
